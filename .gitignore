@@ -1,0 +1,21 @@
+# Development files
+node_modules/
+.DS_Store
+*.log
+*.swp
+*.swo
+
+# Build artifacts
+dist/
+build/
+
+# IDE
+.vscode/
+.idea/
+
+# Archives (keep locally, don't commit)
+archives/
+
+# Environment
+.env
+.env.local
