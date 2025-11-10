@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Duplicate Tab Finder</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🔍 Duplicate Tab Finder</h1>
+      <p class="subtitle">Find and manage duplicate tabs</p>
+    </header>
+
+    <div id="stats" class="stats-container">
+      <div class="stat">
+        <span class="stat-value" id="duplicate-count">-</span>
+        <span class="stat-label">Duplicate Groups</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value" id="redundant-count">-</span>
+        <span class="stat-label">Redundant Tabs</span>
+      </div>
+    </div>
+
+    <div class="detection-mode">
+      <label for="mode-select">Detection Mode:</label>
+      <select id="mode-select">
+        <option value="strict" selected>Strict (Exact URLs only)</option>
+        <option value="ignore-fragments">Ignore # anchors</option>
+        <option value="ignore-query">Ignore ? parameters</option>
+        <option value="loose">Loose (Ignore both)</option>
+      </select>
+    </div>
+
+    <div id="help-text" class="help-text hidden">
+      <p>💡 Each group shows tabs with the same URL. The first tab in each group will be kept when you close duplicates.</p>
+    </div>
+
+    <div id="duplicates-list" class="duplicates-list">
+      <p class="loading">Scanning for duplicates...</p>
+    </div>
+
+    <div id="no-duplicates" class="no-duplicates hidden">
+      <p>✨ No duplicate tabs found!</p>
+      <p class="subtitle">All your tabs are unique.</p>
+    </div>
+  </div>
+
+  <script src="duplicate-detector.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

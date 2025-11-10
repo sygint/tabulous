@@ -1,0 +1,15 @@
+<!-- Tabtastic icon: representing organized tabs/windows -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16">
+  <!-- Background -->
+  <rect width="16" height="16" rx="2" fill="#007acc"/>
+  
+  <!-- Tab representation - layered rectangles -->
+  <rect x="2" y="3" width="8" height="5" rx="1" fill="white" opacity="0.9"/>
+  <rect x="3" y="5" width="8" height="5" rx="1" fill="white" opacity="0.7"/>
+  <rect x="4" y="7" width="8" height="5" rx="1" fill="white" opacity="0.5"/>
+  
+  <!-- Small organizing dots -->
+  <circle cx="6" cy="5" r="0.5" fill="#007acc"/>
+  <circle cx="8" cy="7" r="0.5" fill="#007acc"/>
+  <circle cx="10" cy="9" r="0.5" fill="#007acc"/>
+</svg>

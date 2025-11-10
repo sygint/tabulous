@@ -1,0 +1,26 @@
+<!-- Tabtastic icon 128px: representing organized tabs/windows -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <!-- Background with gradient -->
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0099ff;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#007acc;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="16" fill="url(#bg)"/>
+  
+  <!-- Tab representation - layered rectangles -->
+  <rect x="16" y="24" width="64" height="40" rx="4" fill="white" opacity="0.95"/>
+  <rect x="24" y="40" width="64" height="40" rx="4" fill="white" opacity="0.8"/>
+  <rect x="32" y="56" width="64" height="40" rx="4" fill="white" opacity="0.65"/>
+  
+  <!-- Organizing elements -->
+  <circle cx="48" cy="44" r="3" fill="#007acc"/>
+  <circle cx="64" cy="60" r="3" fill="#007acc"/>
+  <circle cx="80" cy="76" r="3" fill="#007acc"/>
+  
+  <!-- Small lines for organization -->
+  <rect x="20" y="30" width="20" height="2" rx="1" fill="#007acc" opacity="0.7"/>
+  <rect x="28" y="46" width="20" height="2" rx="1" fill="#007acc" opacity="0.7"/>
+  <rect x="36" y="62" width="20" height="2" rx="1" fill="#007acc" opacity="0.7"/>
+</svg>
