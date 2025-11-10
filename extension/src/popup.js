@@ -3,15 +3,19 @@ const detector = new DuplicateDetector();
 
 // Default detection mode
 let detectionMode = 'strict'; // Options: 'strict', 'ignore-fragments', 'ignore-query', 'loose'
+let scanScope = 'current'; // Options: 'current', 'all'
 
 // Main function to scan and display duplicates
 async function scanForDuplicates() {
   try {
     console.log('Starting duplicate scan...');
     
-    // Get all tabs in current window
-    const tabs = await chrome.tabs.query({ currentWindow: true });
-    console.log('Found tabs:', tabs.length);
+    // Get tabs based on scope
+    const tabs = scanScope === 'current' 
+      ? await chrome.tabs.query({ currentWindow: true })
+      : await chrome.tabs.query({});
+    
+    console.log('Found tabs:', tabs.length, 'Scope:', scanScope);
     
     // Find duplicates using current detection mode
     const duplicateGroups = detector.findDuplicates(tabs, detectionMode);
@@ -29,18 +33,29 @@ async function scanForDuplicates() {
     const duplicatesList = document.getElementById('duplicates-list');
     const noDuplicates = document.getElementById('no-duplicates');
     const helpText = document.getElementById('help-text');
+    const bulkActions = document.getElementById('bulk-actions');
     
     if (duplicateGroups.length === 0) {
       console.log('No duplicates found, showing no-duplicates message');
       duplicatesList.classList.add('hidden');
       noDuplicates.classList.remove('hidden');
       helpText.classList.add('hidden');
+      bulkActions.classList.add('hidden');
     } else {
       console.log('Displaying duplicate groups');
       duplicatesList.classList.remove('hidden');
       noDuplicates.classList.add('hidden');
       helpText.classList.remove('hidden');
+      bulkActions.classList.remove('hidden');
+      
+      // Update help text based on scope
+      const scopeText = scanScope === 'all' ? 'across all windows' : 'in this window';
+      helpText.querySelector('p').innerHTML = `💡 Showing ${stats.duplicateGroups} duplicate group${stats.duplicateGroups > 1 ? 's' : ''} ${scopeText}. The first tab in each group will be kept when you close duplicates.`;
+      
       displayDuplicateGroups(duplicateGroups);
+      
+      // Setup bulk close button
+      setupBulkCloseButton(duplicateGroups);
     }
   } catch (error) {
     console.error('Error scanning for duplicates:', error);
@@ -149,10 +164,16 @@ function createTabElement(tab, isFirst) {
   }
   title.title = displayTitle; // Full title on hover
   
-  // Show actual URL so user can see differences
+  // Show actual URL and window info
   const urlDiv = document.createElement('div');
   urlDiv.className = 'tab-url';
-  urlDiv.textContent = tab.url;
+  
+  // Add window indicator if scanning all windows
+  if (scanScope === 'all') {
+    urlDiv.innerHTML = `<span class="window-id">Window ${tab.windowId}</span> ${tab.url}`;
+  } else {
+    urlDiv.textContent = tab.url;
+  }
   urlDiv.title = tab.url;
   
   infoContainer.appendChild(title);
@@ -221,13 +242,58 @@ async function closeDuplicates(group) {
   }
 }
 
+// Setup the bulk close all duplicates button
+function setupBulkCloseButton(duplicateGroups) {
+  const closeAllBtn = document.getElementById('close-all-duplicates');
+  
+  // Calculate total duplicates that will be closed
+  const totalDuplicates = duplicateGroups.reduce((sum, group) => sum + (group.count - 1), 0);
+  const scopeText = scanScope === 'all' ? 'All Windows' : 'Window';
+  closeAllBtn.textContent = `🗑️ Close All ${totalDuplicates} Duplicate${totalDuplicates > 1 ? 's' : ''} (${scopeText})`;
+  
+  // Remove old listeners by cloning the button
+  const newBtn = closeAllBtn.cloneNode(true);
+  closeAllBtn.parentNode.replaceChild(newBtn, closeAllBtn);
+  
+  // Add new listener
+  newBtn.addEventListener('click', async () => {
+    if (confirm(`This will close ${totalDuplicates} duplicate tab${totalDuplicates > 1 ? 's' : ''} across ${scopeText.toLowerCase()}, keeping the first tab from each group. Continue?`)) {
+      await closeAllDuplicatesInWindow(duplicateGroups);
+    }
+  });
+}
+
+// Close all duplicate tabs across all groups
+async function closeAllDuplicatesInWindow(duplicateGroups) {
+  try {
+    const allTabsToClose = [];
+    duplicateGroups.forEach(group => {
+      // Keep first tab, close the rest
+      const duplicatesToClose = group.tabs.slice(1).map(tab => tab.id);
+      allTabsToClose.push(...duplicatesToClose);
+    });
+    
+    console.log('Closing tabs:', allTabsToClose);
+    await chrome.tabs.remove(allTabsToClose);
+    
+    // Re-scan after closing
+    await scanForDuplicates();
+  } catch (error) {
+    console.error('Error closing all duplicates:', error);
+  }
+}
+
 // Run scan when popup opens
 document.addEventListener('DOMContentLoaded', () => {
-  // Load saved detection mode
-  chrome.storage.sync.get(['detectionMode'], (result) => {
+  // Load saved detection mode and scan scope
+  chrome.storage.sync.get(['detectionMode', 'scanScope'], (result) => {
     if (result.detectionMode) {
       detectionMode = result.detectionMode;
       document.getElementById('mode-select').value = detectionMode;
+    }
+    if (result.scanScope) {
+      scanScope = result.scanScope;
+      document.getElementById('scope-select').value = scanScope;
     }
     scanForDuplicates();
   });
@@ -238,6 +304,15 @@ document.addEventListener('DOMContentLoaded', () => {
     // Save the preference
     chrome.storage.sync.set({ detectionMode: detectionMode });
     // Re-scan with new mode
+    scanForDuplicates();
+  });
+  
+  // Listen for scope changes
+  document.getElementById('scope-select').addEventListener('change', (e) => {
+    scanScope = e.target.value;
+    // Save the preference
+    chrome.storage.sync.set({ scanScope: scanScope });
+    // Re-scan with new scope
     scanForDuplicates();
   });
 });

@@ -34,8 +34,22 @@
       </select>
     </div>
 
+    <div class="scan-scope">
+      <label for="scope-select">Scan Scope:</label>
+      <select id="scope-select">
+        <option value="current" selected>Current Window Only</option>
+        <option value="all">All Windows</option>
+      </select>
+    </div>
+
     <div id="help-text" class="help-text hidden">
       <p>💡 Each group shows tabs with the same URL. The first tab in each group will be kept when you close duplicates.</p>
+    </div>
+
+    <div id="bulk-actions" class="bulk-actions hidden">
+      <button id="close-all-duplicates" class="btn btn-close-all-window">
+        🗑️ Close All Duplicates in Window
+      </button>
     </div>
 
     <div id="duplicates-list" class="duplicates-list">
