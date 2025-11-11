@@ -19,3 +19,14 @@ archives/
 # Environment
 .env
 .env.local
+
+# devenv
+.devenv/
+.direnv/
+.devenv.flake.nix
+
+# Testing
+coverage/
+
+# SpecStory
+.specstory/
