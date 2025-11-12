@@ -22,9 +22,9 @@
 
   # https://devenv.sh/scripts/
   scripts.hello.exec = "echo $GREET";
-  scripts.dev.exec = "cd extension && pnpm run dev";
-  scripts.build.exec = "cd extension && pnpm run build";
-  scripts.test.exec = "cd extension && pnpm run test";
+  scripts.dev.exec = "pnpm run dev";
+  scripts.build.exec = "pnpm run build";
+  scripts.test.exec = "pnpm run test";
 
   enterShell = ''
     echo "🎉 $GREET"
@@ -33,8 +33,6 @@
     echo "  dev    - Start development server"
     echo "  build  - Build the extension"
     echo "  test   - Run tests"
-    echo ""
-    echo "Extension directory: ./extension"
     echo ""
   '';
 
