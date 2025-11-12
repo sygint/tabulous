@@ -90,14 +90,11 @@ export class DuplicateDetector {
    * Returns an array of duplicate groups
    */
   findDuplicates(tabs: Tab[], mode: DetectionMode = 'strict'): DuplicateGroup[] {
-    console.log('DuplicateDetector.findDuplicates called with:', tabs.length, 'tabs, mode:', mode);
-    
     const urlMap = new Map<string, Tab[]>(); // Map of normalized URL -> array of tabs
     
     // Group tabs by normalized URL
     tabs.forEach(tab => {
       const normalizedUrl = this.normalizeUrl(tab.url, mode);
-      console.log('Tab:', tab.title, '| Original URL:', tab.url, '| Normalized:', normalizedUrl);
       
       if (!urlMap.has(normalizedUrl)) {
         urlMap.set(normalizedUrl, []);
@@ -105,12 +102,9 @@ export class DuplicateDetector {
       urlMap.get(normalizedUrl)!.push(tab);
     });
     
-    console.log('URL map:', urlMap);
-    
     // Filter to only groups with 2+ tabs (duplicates)
     const duplicateGroups: DuplicateGroup[] = [];
     urlMap.forEach((tabGroup, url) => {
-      console.log('URL group:', url, 'has', tabGroup.length, 'tabs');
       if (tabGroup.length > 1) {
         duplicateGroups.push({
           url: url,
@@ -120,7 +114,6 @@ export class DuplicateDetector {
       }
     });
     
-    console.log('Final duplicate groups:', duplicateGroups);
     return duplicateGroups;
   }
 
