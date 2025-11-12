@@ -1,9 +1,6 @@
 { pkgs, lib, config, inputs, ... }:
 
 {
-  # https://devenv.sh/basics/
-  env.GREET = "Welcome to Tabulous development environment!";
-
   # https://devenv.sh/packages/
   packages = [
     pkgs.git
@@ -21,7 +18,6 @@
   languages.typescript.enable = true;
 
   # https://devenv.sh/scripts/
-  scripts.hello.exec = "echo $GREET";
   scripts.dev.exec = "pnpm run dev";
   scripts.build.exec = "pnpm run build";
   scripts.test.exec = "pnpm run test";
