@@ -2,7 +2,7 @@
 
 {
   # https://devenv.sh/basics/
-  env.GREET = "Welcome to Tabtastic development environment!";
+  env.GREET = "Welcome to Tabulous development environment!";
 
   # https://devenv.sh/packages/
   packages = [
@@ -27,12 +27,13 @@
   scripts.test.exec = "pnpm run test";
 
   enterShell = ''
-    echo "🎉 $GREET"
+    echo "🚀 Welcome to Tabulous development environment!"
     echo ""
     echo "Available commands:"
-    echo "  dev    - Start development server"
-    echo "  build  - Build the extension"
-    echo "  test   - Run tests"
+    echo "  pnpm install  - Install dependencies"
+    echo "  pnpm dev      - Start development server"
+    echo "  pnpm build    - Build for production"
+    echo "  pnpm test     - Run tests"
     echo ""
   '';
 

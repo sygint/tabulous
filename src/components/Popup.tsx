@@ -1,12 +1,11 @@
 import React, { useState, useEffect } from 'react';
-import { DuplicateDetector, type DetectionMode, type DuplicateGroup, type Tab } from '@/lib/DuplicateDetector';
+import { findDuplicates, getDuplicateStats, type DetectionMode, type DuplicateGroup, type Tab } from '@/lib/duplicateDetector';
 import { DuplicateGroupComponent } from './DuplicateGroupComponent';
 import './Popup.css';
 
 type ScanScope = 'current' | 'all';
 
 export const Popup: React.FC = () => {
-  const [detector] = useState(() => new DuplicateDetector());
   const [duplicateGroups, setDuplicateGroups] = useState<DuplicateGroup[]>([]);
   const [stats, setStats] = useState({ duplicateGroups: 0, redundantTabs: 0 });
   const [detectionMode, setDetectionMode] = useState<DetectionMode>('strict');
@@ -21,8 +20,8 @@ export const Popup: React.FC = () => {
         ? await chrome.tabs.query({ currentWindow: true })
         : await chrome.tabs.query({});
 
-      const groups = detector.findDuplicates(tabs as Tab[], detectionMode);
-      const statistics = detector.getDuplicateStats(tabs as Tab[], detectionMode);
+      const groups = findDuplicates(tabs as Tab[], detectionMode);
+      const statistics = getDuplicateStats(tabs as Tab[], detectionMode);
 
       setDuplicateGroups(groups);
       setStats({
@@ -83,8 +82,8 @@ export const Popup: React.FC = () => {
   return (
     <div className="container">
       <header>
-        <h1>🔍 Duplicate Tab Finder</h1>
-        <p className="subtitle">Find and manage duplicate tabs</p>
+        <h1>✨ Tabulous</h1>
+        <p className="subtitle">Your tabs, but fabulous</p>
       </header>
 
       <div className="stats-container">

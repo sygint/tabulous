@@ -1,7 +1,7 @@
 {
-  "name": "tabtastic-extension",
+  "name": "tabulous-extension",
   "version": "1.0.0",
-  "description": "Duplicate Tab Finder Chrome Extension",
+  "description": "Tabulous - Find and manage duplicate tabs, fabulously",
   "type": "module",
   "scripts": {
     "dev": "vite",

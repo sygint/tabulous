@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "Duplicate Tab Finder",
+  "name": "Tabulous",
   "version": "1.0.0",
-  "description": "Find and close duplicate tabs in your browser",
+  "description": "Find and manage duplicate tabs - fabulously",
   "permissions": ["tabs", "storage"],
   "action": {
     "default_popup": "src/popup.html",
