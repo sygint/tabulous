@@ -20,7 +20,7 @@
   # https://devenv.sh/scripts/
   scripts.dev.exec = "pnpm run dev";
   scripts.build.exec = "pnpm run build";
-  scripts.test.exec = "pnpm run test";
+  scripts.check.exec = "pnpm run test";
 
   enterShell = ''
     echo "🚀 Welcome to Tabulous development environment!"
@@ -30,6 +30,7 @@
     echo "  pnpm dev      - Start development server"
     echo "  pnpm build    - Build for production"
     echo "  pnpm test     - Run tests"
+    echo "  check         - Run tests (shortcut)"
     echo ""
   '';
 }
