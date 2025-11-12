@@ -1,5 +1,5 @@
 import React from 'react';
-import type { DuplicateGroup } from '@/lib/DuplicateDetector';
+import type { DuplicateGroup } from '@/lib/duplicateDetector';
 import { TabItem } from './TabItem';
 
 interface DuplicateGroupProps {

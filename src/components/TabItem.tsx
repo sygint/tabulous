@@ -1,5 +1,5 @@
 import React from 'react';
-import type { Tab } from '@/lib/DuplicateDetector';
+import type { Tab } from '@/lib/duplicateDetector';
 
 interface TabItemProps {
   tab: Tab;
