@@ -3,6 +3,17 @@
   "version": "1.0.0",
   "description": "Tabulous - Find and manage duplicate tabs, fabulously",
   "type": "module",
+  "keywords": ["chrome-extension", "tabs", "duplicate", "browser", "productivity"],
+  "author": "syg",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sygint/tabulous.git"
+  },
+  "homepage": "https://github.com/sygint/tabulous",
+  "bugs": {
+    "url": "https://github.com/sygint/tabulous/issues"
+  },
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
